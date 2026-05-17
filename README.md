@@ -2,6 +2,8 @@
 
 Um aplicativo frontend moderno e profissional para gerenciar uma coleção de figurinhas da Copa do Mundo, com suporte a trocas entre usuários e persistência local.
 
+<img src="./image.png"/>
+
 ## Funcionalidades Principaís
 
 ### Dashboard
