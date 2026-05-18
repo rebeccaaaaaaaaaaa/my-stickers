@@ -67,20 +67,9 @@ const DUPLICATES: Record<string, number> = {
 
 export function buildUserCollection(): Record<string, Sticker> {
   const album = generateAlbum()
-
-  const missingSet = new Set(
-    MISSING.trim().split(/[\s,]+/).map((s) => s.trim()).filter(Boolean)
-  )
-
+  // Todas as figurinhas começam como faltantes
   for (const [id, sticker] of Object.entries(album)) {
-    if (DUPLICATES[id] !== undefined) {
-      album[id] = { ...sticker, status: 'duplicate', duplicateCount: DUPLICATES[id] }
-    } else if (missingSet.has(id)) {
-      album[id] = { ...sticker, status: 'missing', duplicateCount: 0 }
-    } else {
-      album[id] = { ...sticker, status: 'have', duplicateCount: 0 }
-    }
+    album[id] = { ...sticker, status: 'missing', duplicateCount: 0 }
   }
-
   return album
 }
